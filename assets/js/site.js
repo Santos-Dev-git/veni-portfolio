@@ -237,5 +237,16 @@
     }
   });
 
+  /* ---------- Book link: instant jump, no smooth scroll ---------- */
+  document.querySelectorAll('a[href="#book"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var el = document.getElementById('book');
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#book');
+    });
+  });
+
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
