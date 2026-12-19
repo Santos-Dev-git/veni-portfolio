@@ -47,6 +47,17 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Book link: instant jump, no smooth scroll ---------- */
+  document.querySelectorAll('a[href="#book"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var el = document.getElementById('book');
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#book');
+    });
+  });
+
   if (reduced || !window.gsap) {
     showEverything();
     return;
@@ -99,7 +110,7 @@
     gsap.fromTo('.statement-line span',
       { y: 44, opacity: 0, rotateX: 10 },
       {
-        y: 0, opacity: 1, rotateX: 0, duration: 1.05, ease: 'expo.out', stagger: 0.14,
+        y: 0, opacity: 1, rotateX: 0, duration: 0.85, ease: 'expo.out', stagger: 0.09,
         scrollTrigger: { trigger: '.statement-line', start: 'top 86%', once: true }
       });
   }
@@ -118,14 +129,6 @@
       onComplete: function () { el.textContent = (target === 3 ? '3' : target.toLocaleString('en-IN') + '+'); }
     });
   });
-
-  /* ---------- filmstrip travels sideways as you scroll (scroll-driven X) ---------- */
-  if (has('.film-track')) {
-    gsap.to('.film-track', {
-      xPercent: -28, ease: 'none',
-      scrollTrigger: { trigger: '.filmstrip', start: 'top bottom', end: 'bottom top', scrub: 1 }
-    });
-  }
 
   /* ---------- work cards: gentle 3D tilt with a spring settle (Pattern 1) ---------- */
   var tiltFine = window.matchMedia('(pointer: fine)').matches;
@@ -190,9 +193,9 @@
   gsap.utils.toArray('[data-reveal]').forEach(function (el) {
     if (el.closest('.hero')) return;
     gsap.fromTo(el,
-      { y: 28, opacity: 0 },
+      { y: 24, opacity: 0 },
       {
-        y: 0, opacity: 1, duration: .9, ease: 'power3.out',
+        y: 0, opacity: 1, duration: .65, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 90%', once: true }
       }
     );
@@ -206,7 +209,7 @@
     gsap.fromTo(figs,
       { clipPath: 'inset(0 0 100% 0)' },
       {
-        clipPath: 'inset(0 0 0% 0)', duration: 1, ease: 'power3.out', stagger: .09,
+        clipPath: 'inset(0 0 0% 0)', duration: 1, ease: 'power3.out', stagger: .06,
         scrollTrigger: { trigger: strip, start: 'top 88%', once: true },
         onComplete: function () { figs.forEach(function (f) { f.style.clipPath = 'none'; }); }
       }
@@ -214,7 +217,7 @@
     gsap.fromTo(strip.querySelectorAll('img'),
       { scale: 1.07 },
       {
-        scale: 1, duration: 1.5, ease: 'power3.out', stagger: .09,
+        scale: 1, duration: 1.5, ease: 'power3.out', stagger: .06,
         scrollTrigger: { trigger: strip, start: 'top 88%', once: true }
       }
     );
@@ -235,17 +238,6 @@
         scrollTrigger: { trigger: '.about-band', start: 'top bottom', end: 'bottom top', scrub: true }
       });
     }
-  });
-
-  /* ---------- Book link: instant jump, no smooth scroll ---------- */
-  document.querySelectorAll('a[href="#book"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var el = document.getElementById('book');
-      if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'instant', block: 'start' });
-      if (history.replaceState) history.replaceState(null, '', '#book');
-    });
   });
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
