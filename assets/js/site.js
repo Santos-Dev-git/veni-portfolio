@@ -26,26 +26,46 @@
   progress.className = 'progress';
   progress.setAttribute('aria-hidden', 'true');
   document.body.appendChild(progress);
+  var scrollMax = 0;
+  function measure() { scrollMax = document.documentElement.scrollHeight - window.innerHeight; }
   function setProgress() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    var p = scrollMax > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollMax)) : 0;
     progress.style.transform = 'scaleX(' + p + ')';
   }
 
-  /* ---------- header state ---------- */
+  /* ---------- header state + progress: one update per frame, no layout read ---------- */
   var top = document.getElementById('topbar');
   var lastState = null;
+  var ticking = false;
   function onScroll() {
-    setProgress();
-    if (!top) return;
-    var solid = window.scrollY > 24;
-    if (solid !== lastState) {
-      top.classList.toggle('is-solid', solid);
-      lastState = solid;
-    }
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      setProgress();
+      if (!top) return;
+      var solid = window.scrollY > 24;
+      if (solid !== lastState) {
+        top.classList.toggle('is-solid', solid);
+        lastState = solid;
+      }
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  measure();
   onScroll();
+
+  /* ---------- pause looping animations while they are off screen ---------- */
+  if (window.IntersectionObserver) {
+    var pauseObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('is-paused', !en.isIntersecting); });
+    });
+    document.querySelectorAll('.hero-home, .ticker, .filmstrip, .br-hero, .br-marquee').forEach(function (el) {
+      pauseObs.observe(el);
+    });
+  }
 
   /* ---------- Book link: instant jump, no smooth scroll ---------- */
   document.querySelectorAll('a[href="#book"]').forEach(function (a) {
@@ -96,8 +116,12 @@
     var heroImg = has('.hero-photo picture') ? gsap.quickTo('.hero-photo picture', 'x', { duration: 1.1, ease: 'power3.out' }) : null;
     var heroImgY = has('.hero-photo picture') ? gsap.quickTo('.hero-photo picture', 'y', { duration: 1.1, ease: 'power3.out' }) : null;
     var heroSection = document.querySelector('.hero-home');
+    var heroRect = heroSection.getBoundingClientRect();
+    function measureHero() { heroRect = heroSection.getBoundingClientRect(); }
+    heroSection.addEventListener('pointerenter', measureHero, { passive: true });
+    window.addEventListener('resize', measureHero, { passive: true });
     heroSection.addEventListener('pointermove', function (e) {
-      var r = heroSection.getBoundingClientRect();
+      var r = heroRect;
       var nx = (e.clientX - r.left) / r.width - 0.5;
       var ny = (e.clientY - r.top) / r.height - 0.5;
       glowAt(nx * 36); glowY(ny * 24);
@@ -138,9 +162,10 @@
       var ry = gsap.quickTo(card, 'rotationY', { duration: 0.55, ease: 'power3.out' });
       var sc = gsap.quickTo(card, 'scale', { duration: 0.55, ease: 'back.out(1.4)' });
       gsap.set(card, { transformPerspective: 900 });
-      card.addEventListener('pointerenter', function () { sc(1.02); });
+      var cardRect = null;
+      card.addEventListener('pointerenter', function () { cardRect = card.getBoundingClientRect(); sc(1.02); });
       card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
+        var r = cardRect || card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
         ry(px * 7); rx(py * -7);
@@ -167,19 +192,6 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     cards.forEach(function (card) { chipObs.observe(card); });
   }
-
-  /* ---------- soft floating shapes ---------- */
-  gsap.utils.toArray('.orb').forEach(function (el, i) {
-    gsap.to(el, {
-      y: (i % 2 ? 26 : -34),
-      x: (i % 2 ? -18 : 14),
-      duration: 7 + i * 1.6,
-      ease: 'sine.inOut',
-      repeat: -1,
-      yoyo: true,
-      delay: i * .3
-    });
-  });
 
   if (!window.ScrollTrigger) {
     document.querySelectorAll('[data-reveal]').forEach(function (el) { el.style.opacity = '1'; el.style.transform = 'none'; });

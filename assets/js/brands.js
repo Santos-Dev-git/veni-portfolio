@@ -7,10 +7,20 @@
   /* Spotlight: gold light follows the pointer inside each card. */
   if (fine && !reduce) {
     document.querySelectorAll('.bcard').forEach(function (card) {
+      var rect = null;
+      var frame = 0;
+      var x = 0, y = 0;
+      card.addEventListener('pointerenter', function () { rect = card.getBoundingClientRect(); });
       card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        if (!rect) rect = card.getBoundingClientRect();
+        x = e.clientX - rect.left;
+        y = e.clientY - rect.top;
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+          frame = 0;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+        });
       });
     });
   }

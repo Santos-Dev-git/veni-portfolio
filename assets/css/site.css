@@ -42,7 +42,6 @@ body {
   font-size: clamp(16px, 1.05vw, 18px);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   font-kerning: normal;
   overflow-x: hidden;
 }
@@ -93,9 +92,9 @@ b { font-weight: 700; }
   background: linear-gradient(180deg, rgba(250, 246, 238, .52), rgba(250, 246, 238, 0));
 }
 .top.is-solid {
-  background: rgba(250, 246, 238, .72);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(250, 246, 238, .82);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
   padding-block: 12px;
 }
 .top.is-solid:not(.top--solid)::after { opacity: 1; }
@@ -208,9 +207,8 @@ b { font-weight: 700; }
   margin: clamp(28px, 3.4vw, 44px) 0 0;
   padding: clamp(16px, 2vw, 22px) clamp(16px, 2.2vw, 24px);
   border-radius: 18px;
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  /* the layer behind is paper and a soft glow, so a clear tint looks the same without a blur pass */
+  background: rgba(255, 253, 248, .8);
   border: 1px solid var(--glass-line);
   box-shadow: var(--glass-light);
 }
@@ -228,10 +226,8 @@ b { font-weight: 700; }
   object-fit: contain; object-position: bottom;
   /* soft gold halo that follows the outline; no hard rim, no box shadow under the faded hem */
   filter:
-    drop-shadow(0 0 3px rgba(255, 200, 90, .55))
-    drop-shadow(0 0 14px rgba(250, 176, 46, .42))
-    drop-shadow(0 0 38px rgba(245, 166, 35, .34))
-    drop-shadow(0 14px 34px rgba(20, 17, 15, .10));
+    drop-shadow(0 0 16px rgba(250, 176, 46, .46))
+    drop-shadow(0 14px 30px rgba(20, 17, 15, .12));
 }
 .hero-ring {
   position: absolute; z-index: 1; bottom: 6%; left: 50%; transform: translateX(-50%);
@@ -275,6 +271,8 @@ b { font-weight: 700; }
 }
 .ticker-track .dot { font-size: 9px; opacity: .55; }
 @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* loop animations pause while they are off screen (class set by site.js) */
+.is-paused .ticker-track { animation-play-state: paused; }
 
 /* =========================================================
    SECTIONS
