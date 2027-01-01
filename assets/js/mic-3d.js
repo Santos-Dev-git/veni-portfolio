@@ -208,36 +208,47 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
   const loader = new OBJLoader();
   let modelLoaded = false;
 
-  loader.load(
-    'assets/models/gold_stage_mic.obj',
-    (obj) => {
-      const box = new THREE.Box3().setFromObject(obj);
-      const center = new THREE.Vector3();
-      box.getCenter(center);
+  function attachMicObject(obj) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
 
-      obj.traverse((child) => {
-        if (child.isMesh) {
-          if (child.geometry) {
-            child.geometry.translate(-center.x, -center.y, -center.z);
-            child.geometry.computeVertexNormals();
-          }
-          child.material = micMaterial;
-          child.castShadow = false;
-          child.receiveShadow = false;
+    obj.traverse((child) => {
+      if (child.isMesh) {
+        if (child.geometry) {
+          child.geometry.translate(-center.x, -center.y, -center.z);
+          child.geometry.computeVertexNormals();
         }
-      });
+        child.material = micMaterial;
+        child.castShadow = false;
+        child.receiveShadow = false;
+      }
+    });
 
-      micBody.add(obj);
-      modelLoaded = true;
-      renderSingle(performance.now());
-    },
-    undefined,
-    () => {
-      root.classList.remove('has-webgl-mic');
-      if (window.__micTrack) window.__micTrack.setManagedBy3D(false);
-      stopLoop();
+    micBody.add(obj);
+    modelLoaded = true;
+    renderSingle(performance.now());
+  }
+
+  function handleLoadFailure() {
+    root.classList.remove('has-webgl-mic');
+    if (window.__micTrack) window.__micTrack.setManagedBy3D(false);
+    stopLoop();
+  }
+
+  async function loadMicAsync() {
+    const modelUrl = 'assets/models/gold_stage_mic.obj?v=2';
+    try {
+      const res = await fetch(modelUrl, { priority: 'low', cache: 'force-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const objText = await res.text();
+      attachMicObject(loader.parse(objText));
+    } catch (err) {
+      loader.load(modelUrl, attachMicObject, undefined, handleLoadFailure);
     }
-  );
+  }
+
+  loadMicAsync();
 
   /* Tell mic-journey.js that 3D WebGL mic owns tracking & strokeDashoffset */
   if (window.__micTrack) {
