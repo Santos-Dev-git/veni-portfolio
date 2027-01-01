@@ -2166,7 +2166,7 @@ html.reduced-motion .cine-scrub {
     radial-gradient(56% 56% at 88% 20%, rgba(123, 51, 126, 0.72) 0%, transparent 65%),
     linear-gradient(155deg, #420D4B 0%, #210635 100%);
   opacity: 0;
-  transition: opacity 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity 0.14s cubic-bezier(0.22, 0.61, 0.36, 1);
   display: grid;
   place-items: center;
 }

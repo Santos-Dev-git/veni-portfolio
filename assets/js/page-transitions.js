@@ -67,7 +67,7 @@
     root.classList.add('is-leaving');
     window.setTimeout(function () {
       window.location.href = dest.href;
-    }, 220);
+    }, 85);
   });
 
   /* Add matching scroll-progress laser rail on pages without #cineProgress */
