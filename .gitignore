@@ -1,0 +1,36 @@
+# AI / Antigravity & skill tooling
+skills/
+.skills/
+.agents/
+.antigravity/
+SKILL.md
+*orchestration*.md
+*.prompt.md
+skills-lock.json
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Temp files, reference media & stray screenshots
+tmp/
+temp/
+*.tmp
+shots/
+IMG_2347-ezgif.com-gif-to-mp4-converter.mp4
+laptop portfolio.html

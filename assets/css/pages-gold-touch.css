@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Couture Gold Touch Overlay — Events & Brands Pages
+   Unifies events.html & brands.html with index.html's signature Syne 800
+   display typography, metallic brushed gold (#D4AF37) & champagne (#F3E5AB)
+   accents over the Moon palette (#F5D5E0 / #6667AB / #7B337E / #420D4B / #210635).
+   ZERO layout or DOM changes. Pure GPU transform/opacity & reduced-motion safe.
+   ========================================================================== */
+
+@font-face {
+  font-family: "SyneDisplay";
+  src: url("../fonts/Syne-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --gold: #D4AF37;
+  --gold-champagne: #F3E5AB;
+  --gold-deep: #9C7819;
+  --gold-line: rgba(212, 175, 55, 0.48);
+  --gold-soft: rgba(212, 175, 55, 0.16);
+  --gold-grad: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 48%, #FCEFB8 74%, #A9811F 100%);
+}
+
+/* ---------- 1. Shared Header, Rail & Cross-Page Veil Gold Touch ---------- */
+.shared-progress,
+.progress {
+  background: linear-gradient(90deg, #6667AB 0%, #D4AF37 42%, #F3E5AB 74%, #F5D5E0 100%) !important;
+}
+.page-veil::after {
+  background: linear-gradient(90deg, transparent, #6667AB, #D4AF37, #F3E5AB, #7B337E, transparent);
+}
+header.top.is-solid,
+header.top.top--solid {
+  border-bottom-color: rgba(212, 175, 55, 0.32);
+}
+.nav-avatar {
+  border-color: rgba(212, 175, 55, 0.58);
+}
+.nav-center-icon {
+  color: var(--gold);
+}
+.pill-outline--accent {
+  border-color: var(--gold-line);
+  color: var(--gold-champagne);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-avatar:hover { border-color: var(--gold-champagne); }
+  .pill-outline--accent:hover {
+    background: var(--gold-grad);
+    border-color: var(--gold);
+    color: var(--btn-ink);
+  }
+}
+
+/* Consistent subtle gold pill styling for primary CTA buttons */
+.nav-cta,
+header.top .nav a:last-child {
+  border-color: rgba(212, 175, 55, 0.55);
+}
+.btn-ink,
+.contact .btn-ink {
+  background: var(--gold-grad);
+  border-color: var(--gold);
+  color: var(--btn-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-ink:hover,
+  .contact .btn-ink:hover {
+    background: linear-gradient(135deg, #FFF3C4 0%, #E0BE4A 52%, #F3E5AB 100%);
+    border-color: var(--gold-champagne);
+    color: var(--btn-ink);
+    transform: translate3d(0, -2px, 0);
+  }
+  .btn-line:hover,
+  .contact .btn-line:hover {
+    border-color: var(--gold);
+    color: var(--gold-champagne);
+    background: rgba(212, 175, 55, 0.14);
+  }
+}
+
+/* ---------- 2. Events Page — Signature Display & Luxury Stage Accents ---------- */
+.pagehead {
+  position: relative;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+.pagehead::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(760px, 88%);
+  height: 1px;
+  transform: translate3d(-50%, 0, 0);
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-champagne), var(--gold), transparent);
+  pointer-events: none;
+}
+.pagehead-title {
+  font-family: "SyneDisplay", "Bricolage", sans-serif;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  -webkit-text-stroke: 1.6px rgba(212, 175, 55, 0.85);
+  paint-order: stroke fill;
+  text-shadow: 4px 5px 0 #210635;
+}
+.eyebrow,
+.sec-label,
+.chip-label,
+.area-kicker,
+.evt-sub,
+.area-corporate .evt-sub {
+  color: var(--gold-champagne);
+}
+.sec-label span {
+  background: var(--gold-grad);
+  color: var(--btn-ink);
+  border-radius: 5px;
+  padding: 1px 7px;
+  opacity: 1 !important;
+}
+
+/* Area jump cards: gold rim & champagne shine sweep */
+.area-link {
+  border-color: rgba(212, 175, 55, 0.34);
+}
+.area-link::before {
+  background: linear-gradient(112deg, transparent 32%, rgba(243, 229, 171, 0.22) 48%, rgba(212, 175, 55, 0.18) 54%, transparent 68%);
+}
+.al-n {
+  -webkit-text-stroke: 1.3px var(--gold);
+  paint-order: stroke fill;
+}
+.al-c,
+.area-link--dark .al-c {
+  color: var(--gold-champagne);
+}
+
+/* Event jump chips: active glows in brushed metallic gold */
+.chips a::before {
+  color: var(--gold);
+}
+.chips a.is-active {
+  background: var(--gold-grad);
+  border-color: var(--gold);
+  color: var(--btn-ink);
+}
+.chips a.is-active::before {
+  color: var(--btn-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .area-link:hover {
+    border-color: var(--gold);
+    transform: translate3d(0, -3px, 0);
+  }
+  .chips a:not(.is-active):hover {
+    border-color: var(--gold);
+    color: var(--gold-champagne);
+    background: rgba(212, 175, 55, 0.14);
+  }
+  .chips a.is-active:hover {
+    background: linear-gradient(135deg, #FFF3C4 0%, #E0BE4A 52%, #F3E5AB 100%);
+    color: var(--btn-ink);
+  }
+}
+
+/* Event bands: Festivities & Corporate dividers + gold etched indices */
+.work-page .area-n {
+  color: var(--gold-champagne);
+}
+.work-page--first .area-title {
+  color: #FFFFFF;
+  -webkit-text-stroke: 1.2px var(--gold);
+  paint-order: stroke fill;
+}
+.work-page.area--corporate {
+  border-top: 1px solid rgba(212, 175, 55, 0.42);
+}
+.work-page .evt {
+  border-top-color: rgba(212, 175, 55, 0.18);
+  transition: border-top-color 0.28s var(--ease);
+}
+.work-page .evt-idx {
+  -webkit-text-stroke: 1.35px rgba(212, 175, 55, 0.56);
+  paint-order: stroke fill;
+  transition: -webkit-text-stroke-color 0.28s var(--ease);
+}
+.area--corporate .evt-idx {
+  -webkit-text-stroke-color: rgba(243, 229, 171, 0.46);
+}
+.strip figure::before {
+  border: 1.5px solid rgba(212, 175, 55, 0.78);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-page .evt:hover {
+    border-top-color: rgba(212, 175, 55, 0.52);
+  }
+  .work-page .evt:hover .evt-idx {
+    -webkit-text-stroke-color: var(--gold-champagne);
+  }
+}
+
+/* ---------- 3. Brands Page — Signature Hero, Seal & Couture Gold .bcard ---------- */
+.br-hero {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+/* Keep brands hero title in its previous condensed Anton display font w/ gold stroke */
+.br-t1 {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.01em;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-stroke: 2px var(--gold);
+  paint-order: stroke fill;
+  text-shadow: 4px 5px 0 #210635;
+}
+.br-t2 {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 1.5px #F5D5E0;
+  paint-order: stroke fill;
+}
+.br-seal {
+  color: var(--gold-champagne);
+}
+.br-seal circle {
+  stroke: rgba(212, 175, 55, 0.45);
+}
+.br-stats dd {
+  color: var(--gold-champagne);
+}
+.br-marquee,
+.ticker {
+  border-block: 1px solid rgba(212, 175, 55, 0.52);
+}
+
+/* Couture frosted blush-pearl .bcard with brushed metallic gold shine & accents */
+.bcard {
+  border-top: 2px solid rgba(212, 175, 55, 0.58);
+}
+.bcard::before {
+  background: linear-gradient(
+    114deg,
+    transparent 34%,
+    rgba(102, 103, 171, 0.22) 45%,
+    rgba(243, 229, 171, 0.42) 50%,
+    rgba(212, 175, 55, 0.28) 54%,
+    transparent 65%
+  );
+}
+.bcard::after {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.24),
+    rgba(102, 103, 171, 0.16) 46%,
+    transparent 74%
+  );
+}
+.bcard-n {
+  -webkit-text-stroke: 1.15px rgba(168, 128, 22, 0.48);
+  paint-order: stroke fill;
+}
+.bcard-foot i {
+  border-color: rgba(212, 175, 55, 0.42);
+}
+
+/* Radiant champagne-gold & moon-indigo click sparks */
+.br-sparks i {
+  background: radial-gradient(circle, #FFF8D2 0 34%, #D4AF37 64%, rgba(102, 103, 171, 0) 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.9), 0 0 16px rgba(102, 103, 171, 0.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bcard:hover,
+  .bcard:focus-visible {
+    border-color: var(--gold);
+    border-top-color: var(--gold-champagne);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 22px 44px -18px rgba(18, 3, 30, 0.68),
+      0 0 0 3px rgba(212, 175, 55, 0.26);
+  }
+  .bcard:hover .bcard-foot i {
+    background: var(--gold-grad);
+    border-color: var(--gold);
+    color: var(--btn-ink);
+  }
+  .br-also-row a:hover {
+    background: var(--gold-grad);
+    border-color: var(--gold);
+    color: var(--btn-ink);
+  }
+}
+
+/* ---------- 4. Shared Contact (#book) & Footer Gold Touch ---------- */
+.contact {
+  position: relative;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(680px, 84%);
+  height: 1px;
+  transform: translate3d(-50%, 0, 0);
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-champagne), var(--gold), transparent);
+  pointer-events: none;
+}
+.contact-title {
+  font-family: "SyneDisplay", "Bricolage", sans-serif;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+.contact-place {
+  color: var(--gold-champagne);
+  border-top-color: rgba(212, 175, 55, 0.26);
+}
+.foot {
+  border-top-color: rgba(212, 175, 55, 0.22);
+}
+@media (hover: hover) and (pointer: fine) {
+  .foot a:hover {
+    color: var(--gold-champagne);
+  }
+}
+
+/* Mobile stroke readability polish */
+@media (max-width: 620px) {
+  .br-t1 { -webkit-text-stroke-width: 1.4px; }
+  .pagehead-title { -webkit-text-stroke-width: 1.1px; }
+}
+
+/* ---------- 5. Events Page Category Filter Pills ---------- */
+.ev-filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: clamp(20px, 2.8vw, 32px);
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+.ev-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.ev-filter-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 213, 224, 0.24);
+  background: rgba(245, 213, 224, 0.08);
+  color: #FAF7FC;
+  font-family: "Instrument", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.ev-pill-count {
+  font-size: 11px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.ev-filter-pill[aria-pressed="true"] {
+  background: #FAF7FC;
+  color: #210635;
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ev-filter-pill[aria-pressed="false"]:hover {
+    border-color: var(--gold);
+    color: var(--gold-champagne);
+    background: rgba(212, 175, 55, 0.14);
+    transform: translate3d(0, -1px, 0);
+  }
+}
+.ev-count-pill {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin: 0;
+}
+.ev-count-pill strong {
+  color: var(--gold-champagne);
+}
+article.evt {
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), border-top-color 0.28s var(--ease);
+}
+article.evt.is-filtering-in {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+article.evt[hidden],
+.work-page[hidden],
+.chip-group[hidden],
+.chips a[hidden] {
+  display: none !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .work-page .evt,
+  .work-page .evt-idx,
+  .btn-ink,
+  .contact .btn-ink,
+  .ev-filter-pill,
+  article.evt {
+    transition: none !important;
+  }
+}

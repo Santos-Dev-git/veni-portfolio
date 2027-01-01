@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Shared Cross-Page Directing & Unified Plum/Quartz Theme Chrome
+   Loaded on index.html, events.html, and brands.html
+   ========================================================================== */
+
+/* Native cross-document View Transitions API (Chromium / modern Safari) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: pt-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: pt-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pt-out {
+  to { opacity: 0; transform: translate3d(0, -10px, 0); }
+}
+@keyframes pt-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Smooth plum velvet transition veil (universal fallback for all browsers) */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 58% at 15% 15%, rgba(102, 103, 171, 0.78) 0%, transparent 65%),
+    radial-gradient(56% 56% at 88% 20%, rgba(123, 51, 126, 0.72) 0%, transparent 65%),
+    linear-gradient(155deg, #420D4B 0%, #210635 100%);
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+  display: grid;
+  place-items: center;
+}
+.page-veil::after {
+  content: "";
+  width: 56px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #6667AB, #F5D5E0, #7B337E, transparent);
+  opacity: 0.9;
+}
+html.is-leaving .page-veil {
+  opacity: 1;
+  pointer-events: auto;
+}
+html.is-arriving .page-veil {
+  opacity: 1;
+}
+
+/* Shared rose-quartz progress rail on events & brands (matches index.html) */
+.shared-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 260;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #F5D5E0 0%, #6667AB 55%, #7B337E 100%);
+  will-change: transform;
+}
+
+/* Ensure subtle rose-quartz active & hover coherence across all 3 pages */
+.progress {
+  background: linear-gradient(90deg, #F5D5E0 0%, #6667AB 55%, #7B337E 100%) !important;
+}
+
+/* Reduced motion: instant page swaps, zero veil or view-transition slide */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .page-veil { display: none !important; }
+  .shared-progress { display: none !important; }
+}
+html.reduced-motion .page-veil,
+html.reduced-motion .shared-progress {
+  display: none !important;
+}

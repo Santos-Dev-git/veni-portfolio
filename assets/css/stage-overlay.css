@@ -1,0 +1,1226 @@
+/* =========================================================
+   Stage Editorial Overlay — Deep Velvet Crimson & Stage Gold
+   v2: Matches approved Crimson / Cream / Gold / Midnight Ink
+   reference for events.html & brands.html while keeping all
+   existing layouts, grids, and DOM 100% intact.
+   Restores original frosted warm-ivory .bcard logo cards on
+   brands.html with full GPU-safe animation suite.
+   ========================================================= */
+
+html {
+  color-scheme: dark;
+}
+
+:root,
+body {
+  --paper: #420D4B;
+  --paper-2: #330841;
+  --bg-alt: #2B073B;
+  --night: #210635;
+  --surface: rgba(245, 213, 224, .08);
+  --surface-solid: #330841;
+
+  --ink: #FAF7FC;
+  --ink-soft: #DDD9F3;
+  --muted: #BFC0E4;
+
+  --marigold: #F5D5E0;
+  --turmeric: #F5D5E0;
+  --btn-ink: #210635;
+
+  --ivory: rgba(253, 246, 249, .94);
+  --ivory-pill: rgba(253, 246, 249, .92);
+  --ivory-sub: #4A2C56;
+
+  --line: rgba(245, 213, 224, .18);
+  --line-soft: rgba(245, 213, 224, .10);
+
+  --glass: rgba(245, 213, 224, .08);
+  --glass-line: rgba(245, 213, 224, .18);
+  --glass-blur: blur(14px) saturate(135%);
+  --glass-light: inset 0 1px 0 rgba(245, 213, 224, .14), 0 18px 40px -28px rgba(18, 3, 30, .7);
+}
+
+/* ---------- base & cross-platform motion hygiene ---------- */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* subtle cinematic film grain overlay (non-interactive, GPU-safe) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+::selection {
+  background: var(--marigold);
+  color: var(--btn-ink);
+}
+
+/* keep anchor jumps clear of the fixed header */
+[id] { scroll-margin-top: 84px; }
+.work-page,
+.work-page .evt { scroll-margin-top: 88px; }
+
+.skip {
+  background: var(--marigold);
+  color: var(--btn-ink);
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 2px solid var(--turmeric);
+  outline-offset: 3px;
+}
+
+/* Windows DirectWrite crispness on outlined display headings */
+.hn-3,
+.statement-line .stroke,
+.work-page .evt-idx,
+.numbers::after,
+.al-n,
+.br-t2,
+.bcard-n {
+  paint-order: stroke fill;
+}
+
+/* 100dvh fallback wherever 100svh is used */
+.hero-home {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* never leave strip figures clipped by CSS */
+.js .strip figure,
+.strip figure {
+  clip-path: none !important;
+}
+
+/* =========================================================
+   HEADER & NAV
+   ========================================================= */
+header.top::after {
+  background: linear-gradient(180deg, rgba(33, 6, 53, .58), rgba(33, 6, 53, 0));
+}
+
+header.top.is-solid,
+header.top.top--solid {
+  background: rgba(33, 6, 53, .86);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+  border-bottom: 1px solid rgba(245, 213, 224, .24);
+  box-shadow: 0 12px 32px -20px rgba(18, 3, 30, .82);
+}
+
+.mark-a { color: var(--muted); }
+.mark-b { color: var(--ink); }
+
+.nav a {
+  color: var(--ink-soft);
+  transition: color .2s var(--ease);
+}
+
+.nav a::after {
+  background: var(--marigold);
+}
+
+/* match events.html final BOOK link to brands.html .nav-cta pill without editing HTML */
+.nav-cta,
+header.top .nav a:last-child {
+  color: var(--btn-ink) !important;
+  background: var(--marigold);
+  padding: 8px 16px !important;
+  border-radius: 40px;
+  border: 1px solid rgba(102, 103, 171, .45);
+  box-shadow: 0 8px 20px -12px rgba(245, 213, 224, .6);
+  transition: background .2s var(--ease), transform .18s var(--ease), color .2s var(--ease);
+}
+
+.nav-cta::after,
+header.top .nav a:last-child::after {
+  display: none;
+}
+
+.nav-cta:active,
+header.top .nav a:last-child:active {
+  transform: scale(.95);
+}
+
+@media (max-width: 620px) {
+  .nav-cta,
+  header.top .nav a:last-child {
+    padding: 6px 11px !important;
+  }
+}
+
+/* =========================================================
+   BUTTONS & SHARED LABELS
+   ========================================================= */
+.btn {
+  border-color: rgba(245, 213, 224, .28);
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .18s var(--ease);
+}
+
+.btn-ink {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--btn-ink);
+  box-shadow: 0 10px 26px -14px rgba(18, 3, 30, .58);
+}
+
+.btn-line {
+  background: var(--surface);
+  border-color: rgba(245, 213, 224, .3);
+  color: var(--ink);
+}
+
+.sec-label {
+  color: var(--turmeric);
+}
+
+/* fix invisible 01 section number on dark brands hero & boost all label numerals */
+.sec-label span {
+  color: var(--marigold);
+  opacity: .95;
+}
+
+.sec-title { color: var(--ink); }
+.sec-note { color: var(--ink-soft); }
+
+/* progress bar */
+.progress {
+  background: linear-gradient(90deg, #6667AB, var(--marigold), var(--turmeric));
+  box-shadow: 0 0 14px rgba(245, 213, 224, .55);
+}
+
+/* =========================================================
+   EVENTS PAGE — PAGEHEAD, CHIPS & AREA CARDS
+   ========================================================= */
+.pagehead {
+  background:
+    radial-gradient(56% 62% at 14% 14%, rgba(102, 103, 171, .68), transparent 66%),
+    radial-gradient(52% 58% at 88% 18%, rgba(123, 51, 126, .66), transparent 66%),
+    linear-gradient(155deg, #420D4B 0%, #2B073B 58%, #210635 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.pagehead .orb-a {
+  background: radial-gradient(circle at 50% 50%, rgba(102, 103, 171, .28), rgba(102, 103, 171, 0) 68%);
+}
+
+.pagehead .orb-c {
+  background: radial-gradient(circle at 50% 50%, rgba(245, 213, 224, .18), rgba(245, 213, 224, 0) 68%);
+}
+
+.pagehead-title {
+  color: var(--ink);
+  text-shadow: 4px 4px 0 rgba(33, 6, 53, .35);
+}
+
+.pagehead-sub {
+  color: var(--ink-soft);
+}
+
+/* area jump cards */
+.area-link {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-light);
+  transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+
+.area-link::before {
+  background: linear-gradient(110deg, transparent 32%, rgba(245, 213, 224, .22) 50%, transparent 68%);
+}
+
+.area-link--dark {
+  background: rgba(33, 6, 53, .62);
+  color: var(--ink);
+  border-color: rgba(245, 213, 224, .34);
+  box-shadow: inset 0 1px 0 rgba(245, 213, 224, .14), 0 18px 40px -26px rgba(18, 3, 30, .72);
+}
+
+.al-n {
+  -webkit-text-stroke: 1.2px var(--marigold);
+}
+
+.al-t { color: var(--ink); }
+.al-s,
+.area-link--dark .al-s { color: var(--ink-soft); }
+.al-c,
+.area-link--dark .al-c { color: var(--turmeric); }
+
+/* event jump chips */
+.chip-label {
+  color: var(--turmeric);
+}
+
+.chips a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(245, 213, 224, .08);
+  color: var(--ink-soft);
+  transition: background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease), transform .18s var(--ease);
+}
+
+.chips a::before {
+  color: var(--marigold);
+  opacity: .8;
+}
+
+.chips a.is-active {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--btn-ink);
+  box-shadow: 0 8px 22px -12px rgba(245, 213, 224, .7);
+}
+
+.chips a.is-active::before {
+  color: var(--btn-ink);
+  opacity: .75;
+}
+
+/* =========================================================
+   EVENTS PAGE — FESTIVITIES & CORPORATE BANDS
+   ========================================================= */
+.work-page--first {
+  background:
+    radial-gradient(ellipse 68% 18% at 50% 0%, rgba(245, 213, 224, .11), transparent 72%),
+    var(--paper);
+}
+
+.area-head {
+  border-bottom-color: var(--line);
+}
+
+.area-kicker { color: var(--turmeric); }
+.area-n { color: var(--marigold); opacity: .94; }
+.work-page--first .area-title { color: var(--marigold); }
+.area-lede { color: var(--ink-soft); }
+
+.evt {
+  border-top-color: var(--line);
+}
+
+.work-page .evt-idx {
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(245, 213, 224, .52);
+}
+@supports not (-webkit-text-stroke: 1px #000) {
+  .work-page .evt-idx { color: rgba(245, 213, 224, .66); }
+}
+
+.evt-title { color: var(--ink); }
+.evt-sub { color: var(--turmeric); }
+.evt-meta { color: var(--muted); }
+.evt-meta span + span::before { color: rgba(245, 213, 224, .28); }
+.evt-line { color: var(--ink-soft); }
+
+/* photo strips: deep velvet frame + compositor-only gold border & vignette */
+.strip figure {
+  background: #2D073E;
+  border-radius: 8px;
+}
+
+.strip img {
+  transition: transform .55s var(--ease);
+}
+
+.strip figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  border: 1px solid rgba(245, 213, 224, .62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s var(--ease);
+}
+
+.strip figure::after {
+  background: linear-gradient(180deg, rgba(33, 6, 53, 0) 56%, rgba(33, 6, 53, .32) 100%);
+  box-shadow: inset 0 0 0 1px rgba(245, 213, 224, .12);
+}
+
+/* corporate band: deep velvet burgundy #2B073B clearly differentiated from #420D4B */
+.work-page.area--corporate {
+  background:
+    radial-gradient(56% 24% at 14% 0%, rgba(102, 103, 171, .34), transparent 72%),
+    radial-gradient(50% 24% at 86% 0%, rgba(123, 51, 126, .34), transparent 72%),
+    var(--bg-alt);
+  color: var(--ink);
+  border-top: 1px solid rgba(102, 103, 171, .38);
+  border-bottom: 1px solid var(--line);
+}
+
+.area--corporate::before {
+  background: radial-gradient(circle, rgba(102, 103, 171, .2), rgba(123, 51, 126, .1) 48%, transparent 70%);
+}
+
+.area--corporate .area-head { border-bottom-color: rgba(245, 213, 224, .16); }
+.area--corporate .area-kicker { color: var(--marigold); }
+.area--corporate .area-n { color: var(--marigold); opacity: .94; }
+.area--corporate .area-title { color: var(--ink); }
+.area--corporate .area-lede { color: var(--ink-soft); }
+.area--corporate .evt { border-top-color: rgba(245, 213, 224, .14); }
+.area--corporate .evt-idx { -webkit-text-stroke-color: rgba(245, 213, 224, .38); color: transparent; }
+@supports not (-webkit-text-stroke: 1px #000) {
+  .area--corporate .evt-idx { color: rgba(245, 213, 224, .55); }
+}
+.area--corporate .evt-title { color: var(--ink); }
+.area--corporate .evt-sub { color: var(--turmeric); }
+.area--corporate .evt-title--logo img { filter: brightness(0) invert(1); }
+.area--corporate .evt-meta { color: var(--muted); }
+.area--corporate .evt-meta span + span::before { color: rgba(245, 213, 224, .28); }
+.area--corporate .evt-line { color: var(--ink-soft); }
+.area--corporate .strip figure { background: #260638; }
+.area--corporate .strip figure::after {
+  background: linear-gradient(180deg, rgba(33, 6, 53, 0) 56%, rgba(33, 6, 53, .34) 100%);
+  box-shadow: inset 0 0 0 1px rgba(245, 213, 224, .14);
+}
+
+/* =========================================================
+   BRANDS PAGE — DEEP BURGUNDY HERO, SHEEN, SEAL & MARQUEE
+   ========================================================= */
+.br-hero {
+  background:
+    radial-gradient(56% 62% at 14% 14%, rgba(102, 103, 171, .64), transparent 64%),
+    radial-gradient(52% 62% at 86% 20%, rgba(123, 51, 126, .66), transparent 64%),
+    linear-gradient(155deg, #420D4B 0%, #2B073B 54%, #210635 100%);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+@keyframes br-glow-pulse {
+  0%, 100% { opacity: .78; transform: scale3d(1, 1, 1); }
+  50% { opacity: 1; transform: scale3d(1.06, 1.06, 1); }
+}
+
+.br-hero::before {
+  background: radial-gradient(circle, rgba(102, 103, 171, .34), rgba(123, 51, 126, .18) 46%, transparent 70%);
+  animation: br-glow-pulse 6s ease-in-out infinite;
+}
+
+.br-hero::after {
+  background-image: radial-gradient(rgba(245, 213, 224, .11) 1px, transparent 1.4px);
+}
+
+.br-hero .sec-label { color: var(--turmeric); }
+.br-hero .sec-label span { color: var(--marigold); opacity: .95; }
+
+/* fix inline span glue ("BRANDSI HAVE WORKED WITH") */
+.br-t1,
+.br-t2 {
+  display: block;
+}
+
+/* Moon blush/indigo sheen headline — GPU-only transform & opacity */
+.br-t1 {
+  color: var(--marigold);
+  background-image: linear-gradient(108deg, #F5D5E0 0%, #F5D5E0 40%, #FCE6EE 54%, #6667AB 88%, #7B337E 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: none;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .br-t1 {
+    background: none;
+    color: var(--marigold);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.br-t2 {
+  -webkit-text-stroke: 1.4px rgba(245, 213, 224, .88);
+}
+@supports not (-webkit-text-stroke: 1px #000) {
+  .br-t2 { color: var(--ink); }
+}
+
+@keyframes br-in-gpu {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.js .br-t1 {
+  animation: br-in-gpu .85s var(--ease) both;
+}
+
+.js .br-t2 {
+  animation: br-in-gpu .85s var(--ease) .14s both;
+}
+
+/* never trap one-shot hero headline semi-transparent if scrolled past during entry */
+.is-paused .br-t1,
+.is-paused .br-t2 {
+  animation-play-state: running !important;
+}
+
+.is-paused.br-hero::before,
+.is-paused .br-hero::before {
+  animation-play-state: paused;
+}
+
+.br-lede { color: var(--ink-soft); }
+.br-stats { border-top-color: var(--line); }
+.br-stats dt { color: var(--muted); }
+.br-stats dd { color: var(--ink); }
+
+/* smooth 30s compositor-only seal spin with proper view-box origin */
+@keyframes br-spin-gpu {
+  to { transform: rotate(360deg); }
+}
+
+.br-seal {
+  color: var(--marigold);
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: br-spin-gpu 30s linear infinite;
+}
+
+.br-seal .seal-spin,
+.seal-spin {
+  transform-box: view-box;
+  transform-origin: 80px 80px;
+}
+
+/* ticker & brand marquee: warm Stage Gold bar + Midnight Ink text (>10.5:1) */
+.ticker,
+.br-marquee {
+  background: var(--marigold);
+  color: var(--btn-ink);
+  border-block: 1px solid rgba(245, 213, 224, .14);
+}
+
+.ticker-track span,
+.br-track span {
+  color: var(--btn-ink);
+}
+
+.ticker-track .dot,
+.br-track i {
+  color: rgba(33, 6, 53, .58);
+}
+
+/* click sparks (brands.js WAAPI GPU translate3d burst) */
+.br-sparks {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.br-sparks i {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #F5D5E0 0 36%, #6667AB 74%, rgba(123, 51, 126, 0) 100%);
+  box-shadow: 0 0 10px rgba(102, 103, 171, .85), 0 0 16px rgba(245, 213, 224, .55);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* =========================================================
+   BRANDS PAGE — RESTORED ORIGINAL FROSTED WARM-IVORY CARDS
+   WITH FULL GPU-SAFE ANIMATION SUITE
+   ========================================================= */
+.br-wall {
+  background: var(--paper);
+}
+
+/* glowing Moon wash behind the wall so frosted blush-pearl cards sit over twilight */
+.br-wall::before {
+  background:
+    radial-gradient(48% 44% at 12% 18%, rgba(102, 103, 171, .42), rgba(102, 103, 171, 0) 70%),
+    radial-gradient(46% 42% at 88% 26%, rgba(123, 51, 126, .42), rgba(123, 51, 126, 0) 70%),
+    radial-gradient(52% 48% at 52% 90%, rgba(33, 6, 53, .62), rgba(33, 6, 53, 0) 74%);
+}
+
+.bcard {
+  padding: clamp(16px, 1.8vw, 26px);
+  background: var(--ivory);
+  border: 1px solid rgba(255, 255, 255, .72);
+  color: var(--btn-ink);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 18px 36px -24px rgba(18, 3, 30, .52);
+  transition: transform .25s var(--ease), border-color .25s var(--ease);
+}
+
+/* Animation 1: diagonal Moon indigo-blush shine sweep */
+.bcard::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, rgba(102, 103, 171, .28) 47%, rgba(245, 213, 224, .36) 52%, transparent 64%);
+  transform: translate3d(-110%, 0, 0);
+  transition: transform .55s var(--ease);
+}
+
+/* Animation 2: pointer-follow Moon orchid-indigo spotlight */
+.bcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(102, 103, 171, .28), rgba(123, 51, 126, .16) 45%, transparent 72%);
+}
+
+/* outlined card index in Midnight Ink */
+.bcard-n {
+  top: 12px;
+  right: 16px;
+  font-size: clamp(22px, 2.4vw, 38px);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(33, 6, 53, .22);
+}
+@supports not (-webkit-text-stroke: 1px #000) {
+  .bcard-n { color: rgba(33, 6, 53, .22); }
+}
+
+/* clean transparent logo area — NO nested box inside the ivory card! */
+.bcard-logo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(70px, 7.4vw, 100px);
+  padding: 6px 2px 0;
+  border-radius: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.bcard-logo img {
+  max-height: clamp(52px, 5.6vw, 82px);
+  max-width: 84%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(33, 6, 53, .08));
+  transition: transform .25s var(--ease);
+}
+
+.bcard--big .bcard-logo img {
+  max-height: clamp(64px, 6.6vw, 96px);
+  max-width: 88%;
+}
+
+.bcard-foot {
+  border-top: 1px solid rgba(33, 6, 53, .12);
+}
+
+.bcard-foot b { color: var(--btn-ink); }
+.bcard-foot em { color: var(--ivory-sub); }
+.bcard-foot i {
+  border: 1px solid rgba(33, 6, 53, .2);
+  color: var(--btn-ink);
+  background: transparent;
+  transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .2s var(--ease);
+}
+
+/* campus & community pills matching the frosted warm-ivory card family */
+.br-also { border-top-color: var(--line); }
+.br-also-label { color: var(--turmeric); }
+
+.br-also-row a {
+  background: var(--ivory-pill);
+  border: 1px solid rgba(255, 255, 255, .72);
+  color: var(--btn-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 10px 22px -18px rgba(18, 3, 30, .48);
+  transition: background .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease), transform .22s var(--ease);
+}
+
+/* =========================================================
+   CONTACT (#book) & FOOTER
+   ========================================================= */
+.contact {
+  background:
+    radial-gradient(ellipse 68% 82% at 80% 18%, rgba(245, 213, 224, .16), transparent 62%),
+    radial-gradient(ellipse 52% 60% at 14% 88%, rgba(66, 13, 75, .48), transparent 64%),
+    var(--bg-alt);
+  color: var(--ink);
+  border-top: 1px solid rgba(245, 213, 224, .28);
+  border-bottom: 0;
+}
+
+.contact .sec-label { color: var(--turmeric); }
+.contact .sec-label span { color: var(--marigold); opacity: .95; }
+.contact-title { color: var(--ink); }
+.contact-sub { color: var(--ink-soft); }
+
+.contact .btn-ink {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--btn-ink);
+}
+
+.contact .btn-line {
+  background: var(--surface);
+  border-color: rgba(245, 213, 224, .32);
+  color: var(--ink);
+}
+
+.contact-place {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+.foot {
+  background: var(--night);
+  color: var(--muted);
+  border-top: 1px solid var(--line-soft);
+}
+
+.foot a {
+  color: var(--ink-soft);
+  transition: color .2s var(--ease);
+}
+
+/* =========================================================
+   HOVER EFFECTS (FINE POINTER ONLY) & TOUCH TAP FEEDBACK
+   ========================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover { color: var(--ink); }
+
+  .nav-cta:hover,
+  header.top .nav a:last-child:hover {
+    background: var(--turmeric);
+    color: var(--btn-ink) !important;
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .btn-ink:hover,
+  .contact .btn-ink:hover {
+    background: var(--turmeric);
+    border-color: var(--turmeric);
+    color: var(--btn-ink);
+  }
+
+  .btn-line:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--btn-ink);
+  }
+
+  .contact .btn-line:hover {
+    background: var(--marigold);
+    border-color: var(--marigold);
+    color: var(--btn-ink);
+  }
+
+  .area-link:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(245, 213, 224, .72);
+    background: rgba(245, 213, 224, .12);
+  }
+
+  .area-link--dark:hover {
+    background: rgba(33, 6, 53, .76);
+  }
+
+  .chips a:hover {
+    background: rgba(245, 213, 224, .18);
+    border-color: rgba(245, 213, 224, .7);
+    color: var(--ink);
+  }
+
+  .chips a.is-active:hover {
+    background: var(--turmeric);
+    border-color: var(--turmeric);
+    color: var(--btn-ink);
+  }
+
+  .strip figure:hover img {
+    transform: scale3d(1.04, 1.04, 1);
+  }
+
+  .strip figure:hover::before {
+    opacity: 1;
+  }
+
+  /* Restored .bcard suite: diagonal sweep + pointer spotlight + -6px lift + gold ring + logo zoom + arrow fill/nudge */
+  .bcard:hover::before,
+  .bcard:focus-visible::before {
+    transform: translate3d(110%, 0, 0);
+  }
+
+  .bcard:hover::after,
+  .bcard:focus-visible::after {
+    opacity: 1;
+  }
+
+  .bcard:hover,
+  .bcard:focus-visible {
+    translate: none;
+    transform: translate3d(0, -6px, 0);
+    border-color: var(--marigold);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 22px 44px -18px rgba(18, 3, 30, .62), 0 0 0 4px rgba(245, 213, 224, .22);
+  }
+
+  .bcard:hover .bcard-logo img {
+    scale: none;
+    transform: scale3d(1.06, 1.06, 1);
+  }
+
+  .bcard:hover .bcard-foot i {
+    translate: none;
+    transform: translate3d(3px, 0, 0);
+    background: var(--marigold);
+    border-color: var(--marigold);
+    color: var(--btn-ink);
+  }
+
+  .br-also-row a:hover {
+    translate: none;
+    transform: translate3d(0, -2px, 0);
+    background: var(--marigold);
+    border-color: var(--marigold);
+    color: var(--btn-ink);
+  }
+
+  .foot a:hover {
+    color: var(--marigold);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .area-link:hover::before,
+  .bcard:hover::before,
+  .bcard:hover::after,
+  .strip figure:hover::before { display: none; }
+
+  .strip figure:hover img,
+  .bcard:hover .bcard-logo img,
+  .bcard:hover .bcard-foot i,
+  .bcard:hover,
+  .bcard:focus-visible,
+  .br-also-row a:hover,
+  .area-link:hover,
+  .btn:hover,
+  .nav-cta:hover,
+  header.top .nav a:last-child:hover {
+    transform: none;
+    translate: none;
+    scale: none;
+  }
+
+  .nav-cta:hover,
+  header.top .nav a:last-child:hover,
+  .btn-ink:hover {
+    background: var(--marigold);
+    border-color: var(--marigold);
+    color: var(--btn-ink) !important;
+  }
+
+  .chips a:not(.is-active):hover {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink-soft);
+  }
+
+  .br-also-row a:hover {
+    background: var(--ivory-pill);
+    border-color: rgba(255, 255, 255, .72);
+    color: var(--btn-ink);
+  }
+
+  .btn-line:hover {
+    background: var(--surface);
+    border-color: rgba(245, 213, 224, .3);
+    color: var(--ink);
+  }
+
+  .area-link:active,
+  .bcard:active,
+  .chips a:active,
+  .br-also-row a:active,
+  .btn:active,
+  .nav-cta:active,
+  header.top .nav a:last-child:active {
+    transform: scale(.98);
+    transition-duration: .1s;
+  }
+}
+
+/* mobile GPU safety: cap backdrop-filter blur at 8px */
+@media (max-width: 768px) {
+  header.top.is-solid,
+  header.top.top--solid,
+  .hero-tag,
+  .wc-meta {
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+    backdrop-filter: blur(8px) saturate(130%);
+  }
+}
+
+/* =========================================================
+   OFFSCREEN PAUSE & REDUCED MOTION
+   ========================================================= */
+.is-paused .ticker-track,
+.is-paused .film-track,
+.is-paused .br-track,
+.is-paused .br-seal,
+.is-paused .seal-spin,
+.is-paused .hero-aura,
+.is-paused .hero-rays,
+.is-paused .hero-sparks i,
+.is-paused .hero-scroll span::after,
+.is-paused .eq i {
+  animation-play-state: paused;
+}
+
+.reduce [data-reveal],
+.reduce .strip figure,
+.reduce .strip img,
+.reduce .br-t1,
+.reduce .br-t2 {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  animation: none !important;
+}
+
+.reduce .ticker-track,
+.reduce .br-track,
+.reduce .br-seal,
+.reduce .seal-spin,
+.reduce .film-track,
+.reduce .hero-aura,
+.reduce .hero-rays,
+.reduce .hero-scroll span::after,
+.reduce .eq i,
+.reduce .br-hero::before {
+  animation: none !important;
+}
+
+.reduce .hero-sparks,
+.reduce .br-sparks {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .br-t1,
+  .js .br-t2,
+  .br-t1,
+  .br-t2,
+  .br-hero::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .br-track,
+  .br-seal,
+  .seal-spin,
+  .film-track,
+  .ticker-track,
+  .hero-aura,
+  .hero-rays,
+  .hero-sparks i,
+  .hero-scroll span::after,
+  .eq i {
+    animation: none !important;
+  }
+
+  .hero-sparks i { opacity: 0 !important; }
+  .br-sparks { display: none !important; }
+
+  .strip img,
+  .strip figure::before,
+  .bcard,
+  .bcard::before,
+  .bcard::after,
+  .bcard-logo img,
+  .bcard-foot i,
+  .area-link,
+  .chips a,
+  .br-also-row a,
+  .btn,
+  .nav-cta,
+  header.top .nav a:last-child {
+    transition: none !important;
+  }
+
+  .bcard::before,
+  .bcard::after {
+    display: none !important;
+  }
+
+  .strip figure:hover img,
+  .bcard:hover .bcard-logo img,
+  .bcard:hover .bcard-foot i,
+  .bcard:hover,
+  .area-link:hover,
+  .br-also-row a:hover,
+  .btn:hover {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
+
+/* =========================================================
+   REDUCED TRANSPARENCY & HIGHER CONTRAST
+   ========================================================= */
+@media (prefers-reduced-transparency: reduce) {
+  header.top.is-solid,
+  header.top.top--solid {
+    background: var(--night);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .br-wall::before { display: none; }
+
+  .chips a,
+  .area-link,
+  .area-link--dark {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-solid);
+  }
+
+  .bcard,
+  .br-also-row a {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #FDF6F9;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) and (hover: hover) and (pointer: fine) {
+  .chips a:hover,
+  .br-also-row a:hover {
+    background: var(--marigold);
+    color: var(--btn-ink);
+  }
+}
+
+@media (prefers-contrast: more) {
+  header.top.is-solid,
+  header.top.top--solid {
+    background: var(--night);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .btn-line,
+  .chips a,
+  .area-link,
+  .area-link--dark {
+    border-color: var(--ink);
+  }
+
+  .bcard,
+  .br-also-row a {
+    border-color: var(--btn-ink);
+  }
+
+  .al-s,
+  .evt-meta,
+  .evt-line,
+  .area--corporate .evt-line {
+    color: var(--ink);
+  }
+
+  .bcard-foot em {
+    color: var(--btn-ink);
+  }
+}
+
+/* =========================================================
+   STAGE PILL HEADER — same 3-zone bar as index.html
+   (left avatar + pill group, center brand, right pills + grid)
+   ========================================================= */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  padding: clamp(14px, 1.8vw, 24px) var(--pad);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+.topbar.is-solid {
+  background: rgba(33, 6, 53, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+  border-bottom-color: rgba(245, 213, 224, 0.12);
+}
+@media (max-width: 768px) {
+  .topbar.is-solid {
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    backdrop-filter: blur(8px) saturate(120%);
+  }
+}
+.topbar-in {
+  max-width: var(--max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+.nav-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(245, 213, 224, 0.45);
+  background: var(--bg-alt);
+  flex: none;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.nav-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  display: block;
+}
+.pill-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 213, 224, 0.2);
+  background: rgba(33, 6, 53, 0.42);
+}
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #FAF7FC;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.pill-link.is-active {
+  background: #FAF7FC;
+  color: #210635;
+}
+.nav-center {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(19px, 1.55vw, 23px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #FAF7FC;
+  white-space: nowrap;
+}
+.nav-center-icon {
+  width: 18px;
+  height: 18px;
+  color: #F5D5E0;
+  flex: none;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+.pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 213, 224, 0.2);
+  background: rgba(33, 6, 53, 0.36);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #FAF7FC;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.pill-outline--accent {
+  border-color: rgba(245, 213, 224, 0.58);
+  color: #F5D5E0;
+}
+.pill-outline.is-active {
+  background: #FAF7FC;
+  border-color: #FAF7FC;
+  color: #210635;
+}
+.nav-grid-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 213, 224, 0.2);
+  background: rgba(33, 6, 53, 0.42);
+  color: #FAF7FC;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-avatar:hover { transform: scale3d(1.08, 1.08, 1); border-color: #F5D5E0; }
+  .pill-link:not(.is-active):hover { background: rgba(245, 213, 224, 0.14); }
+  .pill-outline:hover { background: #FAF7FC; color: #210635; border-color: #FAF7FC; }
+  .pill-outline.is-active:hover { background: #FFFFFF; }
+  .pill-outline--accent:hover { background: #F5D5E0; color: #210635; border-color: #F5D5E0; }
+  .nav-grid-btn:hover { background: #FAF7FC; color: #210635; border-color: #FAF7FC; }
+}
+@media (max-width: 1080px) {
+  .pill-group,
+  .pill-outline { display: none; }
+  .topbar-in { grid-template-columns: auto 1fr auto; }
+  .nav-center { justify-self: center; }
+}
+
+/* pages using the pill header start their content below the taller bar */
+.pagehead { padding-top: clamp(120px, 15vh, 170px); }
+.br-hero { padding-top: clamp(120px, 16vh, 180px); }

@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Emcee Veni Kowshika — Homepage Focal Name, Metallic Gold Touch,
+   Scroll-Linked Wavy Gold Mic Path & "01 — Who Am I" Portrait Frame
+   Scoped to index.html ONLY. Pure GPU transform/opacity + SVG stroke-dashoffset
+   for locked 60fps across iOS Safari, Android Chrome, and Windows Chrome/Edge.
+   ========================================================================== */
+
+@font-face {
+  font-family: "SyneDisplay";
+  src: url("../fonts/Syne-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --gold: #D4AF37;
+  --gold-champagne: #F3E5AB;
+  --gold-deep: #9C7819;
+  --gold-line: rgba(212, 175, 55, 0.48);
+  --gold-glow: rgba(212, 175, 55, 0.24);
+  --gold-grad: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 46%, #FCEFB8 70%, #A9811F 100%);
+}
+
+/* Keep <main> positioned so the wavy mic overlay spans exact Hero -> Footer height */
+#main {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* ---------- 1. Subtle Metallic Gold Accents Across Homepage ---------- */
+.nav-center-icon {
+  color: var(--gold);
+}
+.nav-avatar {
+  border-color: rgba(212, 175, 55, 0.58);
+}
+.pill-outline--accent {
+  border-color: var(--gold-line);
+  color: var(--gold-champagne);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-outline--accent:hover {
+    background: var(--gold-grad);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .nav-avatar:hover {
+    border-color: var(--gold-champagne);
+  }
+}
+
+/* Hero Eyebrow Gold Coin */
+.eyebrow-badge {
+  background: var(--gold-grad);
+  color: var(--ink);
+}
+.hero-eyebrow {
+  color: var(--gold-champagne);
+}
+
+/* Hero Name: Sculptural Syne 800 — Crisp Moonlight White + Gold Stroke (NO gold fill!) */
+.hero-title {
+  font-family: "SyneDisplay", "Bricolage", sans-serif;
+  font-weight: 800;
+  font-size: clamp(44px, 5.2vw, 82px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  margin-bottom: clamp(16px, 2.2vh, 22px);
+}
+.hero-title .ht-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Instrument", sans-serif;
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(33, 6, 53, 0.85);
+  margin-bottom: 10px;
+}
+.hero-title .ht-kicker::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-champagne), var(--gold));
+  border-radius: 2px;
+  flex: none;
+}
+.hero-title .ht-gold-wrap {
+  position: relative;
+  display: inline-block;
+  font-family: "SyneDisplay", "Bricolage", sans-serif;
+  font-size: 1.38em;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+/* Dual layered poster depth echo (Midnight Eclipse + subtle Twilight Indigo) */
+.hero-title .ht-gold-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: var(--ink);
+  -webkit-text-fill-color: var(--ink);
+  -webkit-text-stroke: 2.5px var(--ink);
+  paint-order: stroke fill;
+  transform: translate3d(5px, 6px, 0);
+  pointer-events: none;
+  user-select: none;
+}
+.hero-title .ht-gold-echo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #6667AB;
+  opacity: 0.58;
+  transform: translate3d(10px, 11px, 0);
+  pointer-events: none;
+  user-select: none;
+}
+/* Pure Moonlight White fill with brushed metallic GOLD outline stroke (NO gold fill!) */
+.hero-title .ht-gold {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  color: #FFFFFF;
+  background: none;
+  -webkit-text-fill-color: #FFFFFF;
+  -webkit-text-stroke: 2.4px var(--gold);
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+/* Twinkling 4-point editorial sparkle star beside "Veni" */
+.ht-spark {
+  position: absolute;
+  top: -0.06em;
+  right: -0.26em;
+  width: 0.34em;
+  height: 0.34em;
+  color: var(--gold-champagne);
+  pointer-events: none;
+  animation: ht-spark-twinkle 3.8s ease-in-out infinite;
+}
+.hero.is-offscreen .ht-spark { animation-play-state: paused; }
+@keyframes ht-spark-twinkle {
+  0%, 100% { transform: scale3d(0.86, 0.86, 1) rotate(0deg); opacity: 0.78; }
+  50% { transform: scale3d(1.16, 1.16, 1) rotate(18deg); opacity: 1; }
+}
+.hero-title .ht-last {
+  display: block;
+  margin-top: 0.06em;
+  font-family: "SyneDisplay", "Bricolage", sans-serif;
+  font-size: 0.56em;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.6px #F5D5E0;
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+.hero-title .ht-dot {
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-left: 0.12em;
+  vertical-align: baseline;
+  border-radius: 2px;
+  background: var(--gold-grad);
+  border: 1.5px solid var(--ink);
+  transform: rotate(45deg) translate3d(-1px, -2px, 0);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht-spark { animation: none !important; }
+}
+
+/* Soft subtle gold outline/glow accent under the focal name */
+.hero-name-rule {
+  width: min(148px, 46%);
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-champagne) 0%, var(--gold) 65%, transparent 100%);
+  margin-bottom: clamp(14px, 2vh, 20px);
+}
+
+/* Restrained metallic gold polish on CTA, scroll rail, dividers & key hovers */
+.btn-play-dot {
+  background: var(--gold-grad);
+  color: var(--ink);
+}
+.cine-progress {
+  background: linear-gradient(90deg, #9C7819 0%, #D4AF37 45%, #F3E5AB 82%, #F5D5E0 100%);
+}
+.section::before {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), var(--gold-champagne), rgba(212, 175, 55, 0.65), transparent);
+}
+.sec-label {
+  color: var(--gold-champagne);
+}
+.sec-label span {
+  background: var(--gold-grad);
+  color: var(--ink);
+}
+.statement-line .stroke {
+  -webkit-text-stroke: 2px var(--gold);
+  paint-order: stroke fill;
+}
+.stat-badge b,
+.num-item b,
+.hl-n,
+.portal-num {
+  color: var(--gold-champagne);
+}
+.role-sep {
+  background: var(--gold);
+}
+.eq i {
+  background: var(--gold);
+}
+.film-label {
+  color: var(--gold-champagne);
+}
+.mini-card--brands {
+  border-color: var(--gold-line);
+}
+.mini-go--gold {
+  background: var(--gold-grad);
+  color: var(--ink);
+}
+.portal-card--brands {
+  border-color: var(--gold-line);
+}
+.portal-kicker {
+  color: var(--gold-champagne);
+}
+.portal-arrow {
+  border-color: var(--gold-line);
+  color: var(--gold-champagne);
+}
+.filter-pill[aria-pressed="true"] {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mini-card:hover,
+  .ev-card:hover,
+  .host-item:hover,
+  .portal-card:hover {
+    border-color: var(--gold);
+  }
+  .ev-card:hover .ev-action {
+    color: var(--gold-champagne);
+  }
+  .portal-card:hover .portal-arrow {
+    background: var(--gold-grad);
+    color: var(--ink);
+  }
+  .btn-ink:hover {
+    border-color: var(--gold);
+  }
+  .btn-accent:hover {
+    background: var(--gold-grad);
+    color: var(--ink);
+  }
+}
+
+/* ---------- 2. Scroll-Linked Wavy Gold Path & Stylized Mic Runner ---------- */
+.mic-journey {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mic-wave-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.mic-track-base {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.16);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 9;
+  stroke-linecap: round;
+}
+.mic-track-draw {
+  fill: none;
+  stroke: url(#micGoldGrad);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  opacity: 0.78;
+}
+
+/* GPU-composited stylized microphone traveling along curve */
+.mic-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(243, 229, 171, 0.24) 0%, rgba(212, 175, 55, 0.12) 45%, rgba(33, 6, 53, 0) 74%);
+  transform: translate3d(-120px, -120px, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+.mic-runner-core {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(33, 6, 53, 0.9);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.14);
+  display: grid;
+  place-items: center;
+  color: var(--gold-champagne);
+}
+.mic-runner-core svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Keep ALL interactive content strictly ABOVE both the wave (4) and 3D mic (5) */
+.hero-stage-grid,
+.filmstrip > .wrap,
+.film-viewport,
+.section > .wrap,
+.numbers > .wrap,
+.foot > .wrap {
+  position: relative;
+  z-index: 8;
+}
+
+/* Subtle margin-hugging scale on small phones so text is never obscured */
+@media (max-width: 768px) {
+  .mic-track-draw {
+    stroke-width: 1.75;
+    opacity: 0.6;
+  }
+  .mic-track-base {
+    opacity: 0.55;
+  }
+  .mic-runner {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+  }
+  .mic-runner-core {
+    width: 28px;
+    height: 28px;
+    border-width: 1.25px;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+  }
+  .mic-runner-core svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ---------- 3. "01 — Who Am I" Creative Non-Square Gold Arch Portrait ---------- */
+.portrait-slot.about-portrait-card {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: block;
+  aspect-ratio: 3 / 4;
+  max-width: 440px;
+  width: 100%;
+  justify-self: center;
+  overflow: visible;
+}
+
+/* Offset brushed-gold hairline frame behind the arch portrait */
+.about-portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: -10px 10px 10px -10px;
+  border-radius: 999px 999px 28px 28px;
+  border: 1.5px solid var(--gold-line);
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(-1.2deg);
+}
+
+.about-portrait-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 26px 26px;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border: 2px solid rgba(212, 175, 55, 0.72);
+  box-shadow:
+    0 24px 56px -22px rgba(18, 3, 30, 0.85),
+    0 0 0 6px rgba(212, 175, 55, 0.1);
+}
+
+.about-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 44% 26%;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-portrait-card:hover .about-portrait-frame img {
+    transform: scale3d(1.035, 1.035, 1);
+  }
+}
+
+/* Subtle bottom vignette blending photo harmoniously into the deep plum theme */
+.about-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 90% at 46% 36%, transparent 56%, rgba(33, 6, 53, 0.42) 100%),
+    linear-gradient(to top, rgba(33, 6, 53, 0.82) 0%, rgba(33, 6, 53, 0.22) 24%, transparent 48%);
+}
+
+.about-portrait-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(33, 6, 53, 0.78);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid var(--gold-line);
+}
+@media (max-width: 768px) {
+  .about-portrait-caption {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+.about-portrait-caption strong {
+  font-family: "Bricolage", sans-serif;
+  font-size: 13px;
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+.about-portrait-caption span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  white-space: nowrap;
+}
+
+/* Tiny decorative gold diamond accent near top arch shoulder */
+.about-portrait-diamond {
+  position: absolute;
+  top: 12%;
+  right: -6px;
+  width: 14px;
+  height: 14px;
+  background: var(--gold-grad);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  z-index: 3;
+  box-shadow: 0 0 0 4px rgba(33, 6, 53, 0.65);
+  pointer-events: none;
+}
+
+@media (max-width: 1080px) {
+  .portrait-slot.about-portrait-card {
+    max-width: 360px;
+    justify-self: start;
+  }
+}
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: clamp(46px, 13vw, 66px);
+  }
+  .hero-name-rule {
+    margin-inline: auto;
+  }
+  .portrait-slot.about-portrait-card {
+    max-width: 320px;
+    justify-self: center;
+  }
+  .about-portrait-frame img {
+    object-position: 44% 20%;
+  }
+  .about-portrait-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+  }
+  .about-portrait-caption strong { font-size: 12px; }
+  .about-portrait-caption span { font-size: 10px; }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mic-track-draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .about-portrait-frame img {
+    transition: none !important;
+  }
+}
+html.reduced-motion .mic-track-draw {
+  stroke-dashoffset: 0 !important;
+}
+
+/* ---------- 4. Interactive 3D WebGL Rotating Gold Microphone Overlay ---------- */
+.mic-3d-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+  opacity: 0.82;
+}
+html.has-webgl-mic .mic-3d-stage {
+  display: block;
+}
+/* Hide flat 2D SVG mic runner when 3D WebGL microphone is active (keep wavy trail!) */
+html.has-webgl-mic .mic-runner {
+  display: none;
+}
+.mic-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+/* Lightweight CSS radial gold ambient glow synced behind the 3D mic (zero blur repaint) */
+.mic-3d-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 156px;
+  height: 156px;
+  margin: -78px 0 0 -78px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(243, 229, 171, 0.16) 0%,
+    rgba(212, 175, 55, 0.09) 38%,
+    rgba(123, 51, 126, 0.04) 64%,
+    transparent 76%
+  );
+  transform: translate3d(-400px, -400px, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .mic-3d-glow {
+    width: 110px;
+    height: 110px;
+    margin: -55px 0 0 -55px;
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic-3d-glow { opacity: 0.55; }
+}

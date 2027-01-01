@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Cross-Device & Mobile-First Responsive Optimization (responsive-master.css)
+   Loaded last on index.html, events.html, and brands.html.
+   Breakpoints checked: 375px (iPhone SE) · 390–430px (phones) · 768px (tablet)
+   · 1280–1920px (laptops & wide desktops).
+   ========================================================================== */
+
+/* ---------- 1. Base Fluidity, Overflow Clip & Readable Mobile Body ---------- */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  font-size: clamp(15px, 1.02vw, 17px);
+  line-height: 1.58;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Safe-area awareness for notched iPhones & gesture bars */
+.topbar {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+.foot {
+  padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px));
+}
+.wrap,
+.hero-stage-grid {
+  padding-left: max(16px, min(4vw, 56px));
+  padding-right: max(16px, min(4vw, 56px));
+}
+
+/* Never let long emails / words / SVGs blow past narrow screens */
+main,
+section,
+article,
+.about-body,
+.ev-body,
+.portal-copy,
+.contact-box {
+  min-width: 0;
+}
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+/* Ensure Hero uses dynamic viewport height safely everywhere */
+.hero,
+.hero-home,
+.br-hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.br-hero {
+  min-height: auto;
+}
+
+/* ---------- 2. Touch-Friendly Minimum 44×44px Tap Targets ---------- */
+.nav-avatar,
+.nav-grid-btn,
+.modal-close,
+.mobile-menu-close {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+}
+
+.btn,
+.ticker-toggle,
+.ev-filter-pill {
+  min-height: 44px;
+}
+
+@media (max-width: 1080px) {
+  .chips a,
+  .br-also-row a,
+  .foot a,
+  .foot-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .foot-links {
+    gap: 8px 18px;
+  }
+  /* Mobile drawer button reads clearly as menu toggle on <=1080px */
+  .nav-grid-btn {
+    background: rgba(33, 6, 53, 0.72);
+    border-color: rgba(212, 175, 55, 0.45);
+  }
+}
+
+/* Shared Mobile Drawer styling for events.html & brands.html */
+.shared-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(60% 50% at 20% 12%, rgba(102, 103, 171, 0.45), transparent 65%),
+    radial-gradient(58% 50% at 85% 85%, rgba(123, 51, 126, 0.45), transparent 65%),
+    rgba(33, 6, 53, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease, ease);
+}
+.shared-mobile-menu[hidden] { display: none; }
+.shared-mobile-menu.is-open { opacity: 1; pointer-events: auto; }
+.shared-mobile-menu a {
+  width: min(320px, 100%);
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 213, 224, 0.24);
+  background: rgba(245, 213, 224, 0.08);
+  color: #FAF7FC;
+  font-family: "Bricolage", "Instrument", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.shared-mobile-menu a.is-current {
+  background: #FAF7FC;
+  color: #210635;
+  border-color: #D4AF37;
+}
+.shared-mobile-menu a.smm-cta {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 52%, #F3E5AB 100%);
+  color: #210635;
+  border-color: #D4AF37;
+}
+.shared-mobile-menu-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  background: rgba(33, 6, 53, 0.72);
+  color: #FAF7FC;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ---------- 3. Compact Mobile (375px iPhone SE & 390–430px Phones) ---------- */
+@media (max-width: 767px) {
+  /* Hero name scales safely with zero horizontal bleed or spark clipping */
+  .hero {
+    padding-top: max(78px, calc(env(safe-area-inset-top) + 66px));
+  }
+  .hero-title {
+    font-size: clamp(36px, 11vw, 56px);
+    line-height: 0.96;
+  }
+  .hero-title .ht-kicker {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    margin-bottom: 8px;
+  }
+  .hero-title .ht-gold-wrap {
+    font-size: clamp(50px, 16vw, 76px);
+  }
+  .hero-title .ht-gold {
+    -webkit-text-stroke-width: 1.8px;
+  }
+  .hero-title .ht-gold-shadow {
+    transform: translate3d(3px, 4px, 0);
+  }
+  .hero-title .ht-gold-echo {
+    transform: translate3d(6px, 7px, 0);
+  }
+  .ht-spark {
+    right: -0.18em;
+    width: 0.26em;
+    height: 0.26em;
+  }
+  .hero-title .ht-last {
+    font-size: clamp(22px, 6.8vw, 34px);
+    -webkit-text-stroke-width: 1.2px;
+  }
+
+  .hero-sub,
+  .about-body > p,
+  .sec-note,
+  .contact-sub,
+  .evt-line,
+  .br-lede,
+  .pagehead-sub {
+    font-size: 15px;
+    line-height: 1.58;
+  }
+
+  /* Stack CTAs cleanly on very small phones */
+  .hero-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    min-width: 150px;
+  }
+
+  /* Ensure 01 Who Am I stacks comfortably with centered arch portrait */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .portrait-slot.about-portrait-card {
+    max-width: min(320px, 100%);
+    margin-inline: auto;
+  }
+  .about-portrait-frame img {
+    object-position: 44% 18%;
+  }
+
+  /* Single-column readable cards & comfortable thumbs */
+  .events-grid,
+  .direct-portals,
+  .host-grid,
+  .hero-mini-cards,
+  .area-links,
+  .br-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Events page chips wrap/scroll without overflow */
+  .ev-filter-bar {
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ev-count-pill {
+    font-size: 13px;
+  }
+
+  /* Keep contact long email buttons cleanly wrapped on 375px */
+  .contact-actions .btn,
+  .contact-actions .btn-lg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 13px 18px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .modal-dialog {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}
+
+/* Extra-tight 375px / 360px safeguard */
+@media (max-width: 400px) {
+  .nav-center {
+    font-size: 17px;
+    letter-spacing: 0.04em;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .stat-badges {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stat-badge {
+    padding: 14px 12px;
+  }
+  .stat-badge b {
+    font-size: 26px;
+  }
+  .ev-media {
+    width: 104px;
+  }
+  .ev-title {
+    font-size: 16px;
+  }
+  .portal-card {
+    padding: 20px;
+  }
+}
+
+/* ---------- 4. Tablet (768px–1079px) Balanced 2-Column Grids ---------- */
+@media (min-width: 768px) and (max-width: 1079px) {
+  .events-grid,
+  .direct-portals,
+  .host-grid,
+  .br-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .br-grid > .bcard {
+    grid-column: auto;
+  }
+  .hero-mini-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portrait-slot.about-portrait-card {
+    max-width: 380px;
+    justify-self: center;
+  }
+}
+
+/* ---------- 5. Laptops & Wide Desktops (1280px–1920px+) ---------- */
+@media (min-width: 1280px) {
+  .wrap,
+  .hero-stage-grid,
+  .topbar-in {
+    max-width: min(1440px, 94vw);
+  }
+  .events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1680px) {
+  .wrap,
+  .hero-stage-grid,
+  .topbar-in {
+    max-width: 1520px;
+  }
+  body {
+    font-size: 17px;
+  }
+}
+
+/* ---------- 6. Touch Device Hover Reset (Zero Stuck Hover States) ---------- */
+@media (hover: none), (pointer: coarse) {
+  .ev-card:hover,
+  .mini-card:hover,
+  .portal-card:hover,
+  .host-item:hover,
+  .bcard:hover,
+  .area-link:hover,
+  .btn:hover,
+  .pill-outline:hover,
+  .nav-grid-btn:hover,
+  .ev-filter-pill:hover {
+    transform: none;
+  }
+  .ev-card:hover .ev-media img,
+  .about-portrait-card:hover .about-portrait-frame img,
+  .mini-card:hover .mini-card-art,
+  .bcard:hover .bcard-logo img {
+    transform: none;
+  }
+  .btn-ink::after,
+  .btn-cream::after,
+  .btn-accent::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-mobile-menu {
+    transition: none !important;
+  }
+}
