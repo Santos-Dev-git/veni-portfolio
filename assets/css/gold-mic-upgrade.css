@@ -6,6 +6,12 @@
    ========================================================================== */
 
 @font-face {
+  font-family: "PlayfairDisplay";
+  src: url("../fonts/PlayfairDisplay-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
   font-family: "SyneDisplay";
   src: url("../fonts/Syne-800.woff2") format("woff2");
   font-weight: 800;
@@ -58,13 +64,13 @@
   color: var(--gold-champagne);
 }
 
-/* Hero Name: Sculptural Syne 800 — Crisp Moonlight White + Gold Stroke (NO gold fill!) */
+/* Hero Name: Editorial Playfair Display 900 — Tall, Compact, Red-Carpet Elegance */
 .hero-title {
-  font-family: "SyneDisplay", "Bricolage", sans-serif;
-  font-weight: 800;
-  font-size: clamp(44px, 5.2vw, 82px);
+  font-family: "PlayfairDisplay", "Bricolage", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(48px, 6vw, 92px);
   line-height: 0.94;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   -webkit-text-stroke: 0;
   text-shadow: none;
@@ -75,7 +81,7 @@
   align-items: center;
   gap: 10px;
   font-family: "Instrument", sans-serif;
-  font-size: clamp(13px, 1.1vw, 15px);
+  font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 700;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -94,10 +100,11 @@
 .hero-title .ht-gold-wrap {
   position: relative;
   display: inline-block;
-  font-family: "SyneDisplay", "Bricolage", sans-serif;
-  font-size: 1.38em;
-  line-height: 0.88;
-  letter-spacing: -0.035em;
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-weight: 900;
+  font-size: 1.32em;
+  line-height: 0.92;
+  letter-spacing: -0.018em;
   text-shadow: none;
   -webkit-text-stroke: 0;
 }
@@ -108,7 +115,7 @@
   z-index: 0;
   color: var(--ink);
   -webkit-text-fill-color: var(--ink);
-  -webkit-text-stroke: 2.5px var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
   paint-order: stroke fill;
   transform: translate3d(5px, 6px, 0);
   pointer-events: none;
@@ -120,13 +127,13 @@
   z-index: -1;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px #6667AB;
-  opacity: 0.58;
-  transform: translate3d(10px, 11px, 0);
+  -webkit-text-stroke: 1.2px #6667AB;
+  opacity: 0.56;
+  transform: translate3d(9px, 10px, 0);
   pointer-events: none;
   user-select: none;
 }
-/* Pure Moonlight White fill with brushed metallic GOLD outline stroke (NO gold fill!) */
+/* Pure Moonlight White fill with crisp brushed GOLD outline stroke (NO gold fill!) */
 .hero-title .ht-gold {
   position: relative;
   display: inline-block;
@@ -134,17 +141,17 @@
   color: #FFFFFF;
   background: none;
   -webkit-text-fill-color: #FFFFFF;
-  -webkit-text-stroke: 2.4px var(--gold);
+  -webkit-text-stroke: 1.8px var(--gold);
   paint-order: stroke fill;
   text-shadow: none;
 }
 /* Twinkling 4-point editorial sparkle star beside "Veni" */
 .ht-spark {
   position: absolute;
-  top: -0.06em;
-  right: -0.26em;
-  width: 0.34em;
-  height: 0.34em;
+  top: -0.04em;
+  right: -0.22em;
+  width: 0.3em;
+  height: 0.3em;
   color: var(--gold-champagne);
   pointer-events: none;
   animation: ht-spark-twinkle 3.8s ease-in-out infinite;
@@ -156,13 +163,14 @@
 }
 .hero-title .ht-last {
   display: block;
-  margin-top: 0.06em;
-  font-family: "SyneDisplay", "Bricolage", sans-serif;
-  font-size: 0.56em;
-  letter-spacing: 0.02em;
+  margin-top: 0.04em;
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-weight: 900;
+  font-size: 0.74em;
+  letter-spacing: 0.005em;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.6px #F5D5E0;
+  -webkit-text-stroke: 1.4px #F5D5E0;
   paint-order: stroke fill;
   text-shadow: none;
 }

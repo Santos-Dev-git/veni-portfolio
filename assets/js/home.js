@@ -126,15 +126,15 @@
     },
     vatra: {
       idx: '07',
-      title: 'Vatra 2025',
+      title: 'Yatra 2025',
       sub: 'Mega intercollege cultural fest',
       category: 'Campus & More',
       meta: ['3,500+ audience', 'Rajalakshmi Institute of Technology'],
-      desc: 'The Vatra 2025 cultural fest at Rajalakshmi Institute of Technology, with 3,500+ in the audience. A full ground, a big lit stage and one host on the mic from the opening act to the last prize.',
+      desc: 'The Yatra 2025 cultural fest at Rajalakshmi Institute of Technology, with 3,500+ in the audience. A full ground, a big lit stage and one host on the mic from the opening act to the last prize.',
       photos: [
-        { src: 'assets/img/vatra/vatra-01-800.webp', alt: 'Veni hosting Vatra 2025 in front of the fest backdrop', w: 581, h: 1025, pos: '50% 52%' },
-        { src: 'assets/img/vatra/vatra-02-800.webp', alt: 'Veni with the mic on the Vatra 2025 stage', w: 569, h: 1025, pos: '50% 45%' },
-        { src: 'assets/img/vatra/vatra-03-800.webp', alt: 'Calling the next act at Vatra 2025', w: 561, h: 1025, pos: '50% 50%' }
+        { src: 'assets/img/vatra/vatra-01-800.webp', alt: 'Veni hosting Yatra 2025 in front of the fest backdrop', w: 581, h: 1025, pos: '50% 52%' },
+        { src: 'assets/img/vatra/vatra-02-800.webp', alt: 'Veni with the mic on the Yatra 2025 stage', w: 569, h: 1025, pos: '50% 45%' },
+        { src: 'assets/img/vatra/vatra-03-800.webp', alt: 'Calling the next act at Yatra 2025', w: 561, h: 1025, pos: '50% 50%' }
       ]
     },
     kobelco: {

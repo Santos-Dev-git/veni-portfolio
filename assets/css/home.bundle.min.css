@@ -2225,6 +2225,12 @@ html.reduced-motion .shared-progress {
    ========================================================================== */
 
 @font-face {
+  font-family: "PlayfairDisplay";
+  src: url("../fonts/PlayfairDisplay-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
   font-family: "SyneDisplay";
   src: url("../fonts/Syne-800.woff2") format("woff2");
   font-weight: 800;
@@ -2277,13 +2283,13 @@ html.reduced-motion .shared-progress {
   color: var(--gold-champagne);
 }
 
-/* Hero Name: Sculptural Syne 800 — Crisp Moonlight White + Gold Stroke (NO gold fill!) */
+/* Hero Name: Editorial Playfair Display 900 — Tall, Compact, Red-Carpet Elegance */
 .hero-title {
-  font-family: "SyneDisplay", "Bricolage", sans-serif;
-  font-weight: 800;
-  font-size: clamp(44px, 5.2vw, 82px);
+  font-family: "PlayfairDisplay", "Bricolage", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(48px, 6vw, 92px);
   line-height: 0.94;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
   -webkit-text-stroke: 0;
   text-shadow: none;
@@ -2294,7 +2300,7 @@ html.reduced-motion .shared-progress {
   align-items: center;
   gap: 10px;
   font-family: "Instrument", sans-serif;
-  font-size: clamp(13px, 1.1vw, 15px);
+  font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 700;
   letter-spacing: 0.34em;
   text-transform: uppercase;
@@ -2313,10 +2319,11 @@ html.reduced-motion .shared-progress {
 .hero-title .ht-gold-wrap {
   position: relative;
   display: inline-block;
-  font-family: "SyneDisplay", "Bricolage", sans-serif;
-  font-size: 1.38em;
-  line-height: 0.88;
-  letter-spacing: -0.035em;
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-weight: 900;
+  font-size: 1.32em;
+  line-height: 0.92;
+  letter-spacing: -0.018em;
   text-shadow: none;
   -webkit-text-stroke: 0;
 }
@@ -2327,7 +2334,7 @@ html.reduced-motion .shared-progress {
   z-index: 0;
   color: var(--ink);
   -webkit-text-fill-color: var(--ink);
-  -webkit-text-stroke: 2.5px var(--ink);
+  -webkit-text-stroke: 2px var(--ink);
   paint-order: stroke fill;
   transform: translate3d(5px, 6px, 0);
   pointer-events: none;
@@ -2339,13 +2346,13 @@ html.reduced-motion .shared-progress {
   z-index: -1;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px #6667AB;
-  opacity: 0.58;
-  transform: translate3d(10px, 11px, 0);
+  -webkit-text-stroke: 1.2px #6667AB;
+  opacity: 0.56;
+  transform: translate3d(9px, 10px, 0);
   pointer-events: none;
   user-select: none;
 }
-/* Pure Moonlight White fill with brushed metallic GOLD outline stroke (NO gold fill!) */
+/* Pure Moonlight White fill with crisp brushed GOLD outline stroke (NO gold fill!) */
 .hero-title .ht-gold {
   position: relative;
   display: inline-block;
@@ -2353,17 +2360,17 @@ html.reduced-motion .shared-progress {
   color: #FFFFFF;
   background: none;
   -webkit-text-fill-color: #FFFFFF;
-  -webkit-text-stroke: 2.4px var(--gold);
+  -webkit-text-stroke: 1.8px var(--gold);
   paint-order: stroke fill;
   text-shadow: none;
 }
 /* Twinkling 4-point editorial sparkle star beside "Veni" */
 .ht-spark {
   position: absolute;
-  top: -0.06em;
-  right: -0.26em;
-  width: 0.34em;
-  height: 0.34em;
+  top: -0.04em;
+  right: -0.22em;
+  width: 0.3em;
+  height: 0.3em;
   color: var(--gold-champagne);
   pointer-events: none;
   animation: ht-spark-twinkle 3.8s ease-in-out infinite;
@@ -2375,13 +2382,14 @@ html.reduced-motion .shared-progress {
 }
 .hero-title .ht-last {
   display: block;
-  margin-top: 0.06em;
-  font-family: "SyneDisplay", "Bricolage", sans-serif;
-  font-size: 0.56em;
-  letter-spacing: 0.02em;
+  margin-top: 0.04em;
+  font-family: "PlayfairDisplay", Georgia, serif;
+  font-weight: 900;
+  font-size: 0.74em;
+  letter-spacing: 0.005em;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.6px #F5D5E0;
+  -webkit-text-stroke: 1.4px #F5D5E0;
   paint-order: stroke fill;
   text-shadow: none;
 }
@@ -2948,4 +2956,4 @@ video {
   border: 1px solid rgba(245, 213, 224, 0.24);
   background: rgba(245, 213, 224, 0.08);
   color: #FAF7FC;
-  font-family: "Bricolage", "Instrument",sans-serif;font-weight:800;font-size:18px;letter-spacing:0.01em;text-decoration:none}.shared-mobile-menu a.is-current{background:#FAF7FC;color:#210635;border-color:#D4AF37}.shared-mobile-menu a.smm-cta{background:linear-gradient(135deg,#F3E5AB 0%,#D4AF37 52%,#F3E5AB 100%);color:#210635;border-color:#D4AF37}.shared-mobile-menu-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,0.52);background:rgba(33,6,53,0.72);color:#FAF7FC;display:grid;place-items:center;cursor:pointer}@media (max-width:767px){.hero{padding-top:max(78px,calc(env(safe-area-inset-top) + 66px))}.hero-title{font-size:clamp(36px,11vw,56px);line-height:0.96}.hero-title .ht-kicker{font-size:12px;letter-spacing:0.28em;margin-bottom:8px}.hero-title .ht-gold-wrap{font-size:clamp(50px,16vw,76px)}.hero-title .ht-gold{-webkit-text-stroke-width:1.8px}.hero-title .ht-gold-shadow{transform:translate3d(3px,4px,0)}.hero-title .ht-gold-echo{transform:translate3d(6px,7px,0)}.ht-spark{right:-0.18em;width:0.26em;height:0.26em}.hero-title .ht-last{font-size:clamp(22px,6.8vw,34px);-webkit-text-stroke-width:1.2px}.hero-sub,.about-body>p,.sec-note,.contact-sub,.evt-line,.br-lede,.pagehead-sub{font-size:15px;line-height:1.58}.hero-actions{width:100%;justify-content:center}.hero-actions .btn{flex:1 1 auto;min-width:150px}.about-grid{grid-template-columns:1fr;gap:30px}.portrait-slot.about-portrait-card{max-width:min(320px,100%);margin-inline:auto}.about-portrait-frame img{object-position:44% 18%}.events-grid,.direct-portals,.host-grid,.hero-mini-cards,.area-links,.br-grid{grid-template-columns:1fr}.ev-filter-bar{width:100%;-webkit-overflow-scrolling:touch}.ev-count-pill{font-size:13px}.contact-actions .btn,.contact-actions .btn-lg{width:100%;max-width:100%;height:auto;padding:13px 18px;white-space:normal;overflow-wrap:anywhere;text-align:center}.modal-dialog{padding:16px;border-radius:18px}}@media (max-width:400px){.nav-center{font-size:17px;letter-spacing:0.04em}.hero-actions .btn{width:100%;flex:1 1 100%}.stat-badges{grid-template-columns:1fr 1fr;gap:8px}.stat-badge{padding:14px 12px}.stat-badge b{font-size:26px}.ev-media{width:104px}.ev-title{font-size:16px}.portal-card{padding:20px}}@media (min-width:768px) and (max-width:1079px){.events-grid,.direct-portals,.host-grid,.br-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.br-grid>.bcard{grid-column:auto}.hero-mini-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait-slot.about-portrait-card{max-width:380px;justify-self:center}}@media (min-width:1280px){.wrap,.hero-stage-grid,.topbar-in{max-width:min(1440px,94vw)}.events-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1680px){.wrap,.hero-stage-grid,.topbar-in{max-width:1520px}body{font-size:17px}}@media (hover:none),(pointer:coarse){.ev-card:hover,.mini-card:hover,.portal-card:hover,.host-item:hover,.bcard:hover,.area-link:hover,.btn:hover,.pill-outline:hover,.nav-grid-btn:hover,.ev-filter-pill:hover{transform:none}.ev-card:hover .ev-media img,.about-portrait-card:hover .about-portrait-frame img,.mini-card:hover .mini-card-art,.bcard:hover .bcard-logo img{transform:none}.btn-ink::after,.btn-cream::after,.btn-accent::after{display:none}}@media (prefers-reduced-motion:reduce){.shared-mobile-menu{transition:none !important}}
+  font-family: "Bricolage", "Instrument",sans-serif;font-weight:800;font-size:18px;letter-spacing:0.01em;text-decoration:none}.shared-mobile-menu a.is-current{background:#FAF7FC;color:#210635;border-color:#D4AF37}.shared-mobile-menu a.smm-cta{background:linear-gradient(135deg,#F3E5AB 0%,#D4AF37 52%,#F3E5AB 100%);color:#210635;border-color:#D4AF37}.shared-mobile-menu-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,0.52);background:rgba(33,6,53,0.72);color:#FAF7FC;display:grid;place-items:center;cursor:pointer}@media (max-width:767px){.hero{padding-top:max(78px,calc(env(safe-area-inset-top) + 66px))}.hero-title{font-size:clamp(36px,11vw,56px);line-height:0.96}.hero-title .ht-kicker{font-size:12px;letter-spacing:0.28em;margin-bottom:8px}.hero-title .ht-gold-wrap{font-size:clamp(50px,16vw,76px)}.hero-title .ht-gold{-webkit-text-stroke-width:1.8px}.hero-title .ht-gold-shadow{transform:translate3d(3px,4px,0)}.hero-title .ht-gold-echo{transform:translate3d(6px,7px,0)}.ht-spark{right:-0.18em;width:0.26em;height:0.26em}.hero-title .ht-last{font-size:clamp(22px,6.8vw,34px);-webkit-text-stroke-width:1.2px}.hero-sub,.about-body>p,.sec-note,.contact-sub,.evt-line,.br-lede,.pagehead-sub{font-size:15px;line-height:1.58}.hero-actions{width:100%;justify-content:center}.hero-actions .btn{flex:1 1 auto;min-width:150px}.about-grid{grid-template-columns:1fr;gap:30px}.portrait-slot.about-portrait-card{max-width:min(320px,100%);margin-inline:auto}.about-portrait-frame img{object-position:44% 18%}.events-grid,.direct-portals,.host-grid,.hero-mini-cards,.area-links,.br-grid{grid-template-columns:1fr}.hero-mini-cards{gap:12px}.mini-card{position:relative;min-height:152px;padding:18px 18px 16px;justify-content:space-between;background:radial-gradient(56% 110% at 84% 72%,rgba(123,51,126,0.56) 0%,rgba(102,103,171,0.22) 45%,rgba(51,8,65,0) 74%),linear-gradient(145deg,rgba(66,13,75,0.94) 0%,rgba(33,6,53,0.96) 100%);border-color:rgba(245,213,224,0.28)}.mini-card--brands{background:radial-gradient(56% 110% at 84% 72%,rgba(212,175,55,0.28) 0%,rgba(123,51,126,0.26) 46%,rgba(33,6,53,0) 74%),linear-gradient(145deg,rgba(66,13,75,0.94) 0%,rgba(33,6,53,0.96) 100%);border-color:rgba(212,175,55,0.5)}.mini-card-copy{max-width:58%;gap:4px}.mini-kicker{font-size:10px;letter-spacing:0.14em}.mini-card h2{font-size:20px;line-height:1.08}.mini-card h2 br{display:none}.mini-card p{font-size:13px;line-height:1.38}.mini-go{margin-top:14px;padding:8px 18px;font-size:11px}.mini-card-art{right:6px;bottom:0;width:clamp(118px,34vw,152px);max-height:150px;object-position:bottom center}.mini-card--brands .mini-card-art{right:8px;width:clamp(112px,32vw,144px);max-height:146px}.ev-filter-bar{width:100%;-webkit-overflow-scrolling:touch}.ev-count-pill{font-size:13px}.contact-actions .btn,.contact-actions .btn-lg{width:100%;max-width:100%;height:auto;padding:13px 18px;white-space:normal;overflow-wrap:anywhere;text-align:center}.modal-dialog{padding:16px;border-radius:18px}}@media (max-width:400px){.nav-center{font-size:17px;letter-spacing:0.04em}.hero-actions .btn{width:100%;flex:1 1 100%}.stat-badges{grid-template-columns:1fr 1fr;gap:8px}.stat-badge{padding:14px 12px}.stat-badge b{font-size:26px}.ev-media{width:104px}.ev-title{font-size:16px}.mini-card{min-height:142px;padding:16px}.mini-card-copy{max-width:56%}.mini-card h2{font-size:18px}.mini-card-art{width:108px;max-height:136px}.mini-card--brands .mini-card-art{width:102px;max-height:132px}.portal-card{padding:20px}}@media (min-width:768px) and (max-width:1079px){.events-grid,.direct-portals,.host-grid,.br-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.br-grid>.bcard{grid-column:auto}.hero-mini-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait-slot.about-portrait-card{max-width:380px;justify-self:center}}@media (min-width:1280px){.wrap,.hero-stage-grid,.topbar-in{max-width:min(1440px,94vw)}.events-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1680px){.wrap,.hero-stage-grid,.topbar-in{max-width:1520px}body{font-size:17px}}@media (hover:none),(pointer:coarse){.ev-card:hover,.mini-card:hover,.portal-card:hover,.host-item:hover,.bcard:hover,.area-link:hover,.btn:hover,.pill-outline:hover,.nav-grid-btn:hover,.ev-filter-pill:hover{transform:none}.ev-card:hover .ev-media img,.about-portrait-card:hover .about-portrait-frame img,.mini-card:hover .mini-card-art,.bcard:hover .bcard-logo img{transform:none}.btn-ink::after,.btn-cream::after,.btn-accent::after{display:none}}@media (prefers-reduced-motion:reduce){.shared-mobile-menu{transition:none !important}}
